@@ -1,0 +1,88 @@
+{
+  "name": "jerseywave",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1",
+    "tailwindcss": "^3.3.2"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "deploy": "vercel --prod"
+  }
+}
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Arial', sans-serif;
+}
+import React from "react";
+import jerseyImage from "./jersey.png"; // Placeholder, you can replace with your images
+
+function App() {
+  return (
+    <div className="min-h-screen bg-gray-100">
+      {/* Navbar */}
+      <nav className="bg-white shadow-md p-4 flex justify-between items-center">
+        <div className="text-2xl font-bold text-blue-600">JerseyWave</div>
+        <div>
+          <a 
+            href="https://www.joyfball.info/?spm=..collection_81018343-3050-43f9-89b7-2889edf97cb2.header_1.1&spm_prev=..index.header_1.1" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
+          >
+            Buy Now
+          </a>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <header className="text-center py-20 bg-gradient-to-r from-blue-400 to-blue-600 text-white">
+        <h1 className="text-4xl md:text-5xl font-bold mb-4">Your Destination for Soccer Jerseys</h1>
+        <p className="text-lg md:text-xl">Find the latest soccer jerseys from all top teams.</p>
+      </header>
+
+      {/* Jersey Grid */}
+      <section className="p-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        {[1,2,3,4,5,6].map((item) => (
+          <div key={item} className="bg-white shadow-md rounded-lg overflow-hidden">
+            <img src={jerseyImage} alt={`Jersey ${item}`} className="w-full h-64 object-cover"/>
+            <div className="p-4">
+              <h2 className="text-xl font-semibold mb-2">Team Jersey {item}</h2>
+              <p className="text-gray-600 mb-4">Official soccer jersey for fans.</p>
+              <a 
+                href="https://www.joyfball.info/?spm=..collection_81018343-3050-43f9-89b7-2889edf97cb2.header_1.1&spm_prev=..index.header_1.1" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
+              >
+                Buy Now
+              </a>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-800 text-white text-center p-6">
+        &copy; {new Date().getFullYear()} JerseyWave. All rights reserved.
+      </footer>
+    </div>
+  );
+}
+
+export default App;
